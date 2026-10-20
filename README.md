@@ -4,10 +4,11 @@
 
 ## Installation
 
-Compiler plugins are published for an exact Scala compiler version. This project currently supports Scala `3.9.0`:
+Compiler plugins are published for an exact Scala compiler version. This project currently supports Scala `3.9.0` and `3.10.0`:
 
 ```text
 com.yoohaemin:explicitly-inferred_3.9.0:<plugin-version>
+com.yoohaemin:explicitly-inferred_3.10.0:<plugin-version>
 ```
 
 Use full-version cross publishing when adding the plugin to a build.
@@ -151,18 +152,24 @@ If no documentation is written, verify that `-rewrite` is enabled, every `typePa
 
 ## Development
 
-Run the Scala 3.9.0 test suite:
+Run the test suite for one Scala version (`plugin.test` without a version selects `3.10.0`):
 
 ```bash
-./mill 'plugin[3.9.0].test.testCached'
+./mill 'plugin[3.10.0].test.testCached'
 ```
 
-CI runs the suite on JDK `17`, `21`, `25`, and `26`.
+Run it for every supported Scala version:
+
+```bash
+./mill -j 5 'plugin[__].test.testCached'
+```
+
+CI runs the suite for each supported Scala version on JDK `17`, `21`, `25`, and `26`.
 
 Publish locally:
 
 ```bash
-./mill 'plugin[3.9.0].publishLocal'
+./mill 'plugin[__].publishLocal'
 ```
 
 ### Performance Benchmark
@@ -190,7 +197,7 @@ Compare `overhead_ms` (`plugin_ms - baseline_ms`) between revisions on the same 
 
 ## Release
 
-Pushing a `vX.Y.Z` tag publishes the Scala 3.9.0 artifact to Maven Central:
+Pushing a `vX.Y.Z` tag publishes the Scala `3.9.0` and `3.10.0` artifacts to Maven Central as one bundle:
 
 ```bash
 git tag v0.1.0
@@ -201,7 +208,7 @@ The equivalent Mill command is:
 
 ```bash
 ./mill mill.javalib.SonatypeCentralPublishModule/publishAll \
-  --publishArtifacts 'plugin[3.9.0].publishArtifacts' \
+  --publishArtifacts 'plugin[__].publishArtifacts' \
   --bundleName "com.yoohaemin-explicitly-inferred-v0.1.0"
 ```
 

@@ -11,6 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        scala: [3.9.0, 3.10.0]
         java: [17, 21, 25, 26]
     steps:
     - uses: actions/checkout@v5
@@ -21,10 +22,14 @@ jobs:
         distribution: temurin
         java-version: ${{ matrix.java }}
     - run: chmod +x ./mill
-    - run: ./mill --no-server 'plugin[3.9.0].test.testCached'
+    - run: ./mill --no-server 'plugin[${{ matrix.scala }}].test.testCached'
 
   publish-local:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scala: [3.9.0, 3.10.0]
     steps:
     - uses: actions/checkout@v5
       with:
@@ -34,4 +39,4 @@ jobs:
         distribution: temurin
         java-version: 21
     - run: chmod +x ./mill
-    - run: ./mill --no-server 'plugin[3.9.0].publishLocal'
+    - run: ./mill --no-server 'plugin[${{ matrix.scala }}].publishLocal'
