@@ -8,7 +8,7 @@ import mill.util.VcsVersionModule
 object `package` extends Module {
   private val repoRoot = mill.api.BuildCtx.workspaceRoot
 
-  val supportedScalaVersions = Seq("3.9.0", "3.10.0")
+  val supportedScalaVersions = Seq("3.9.0", "3.10.0", "3.10.1")
 
   object plugin extends Cross[PluginModule](supportedScalaVersions) {
     def defaultCrossSegments = Seq(supportedScalaVersions.last)
