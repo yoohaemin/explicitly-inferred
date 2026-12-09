@@ -4,11 +4,12 @@
 
 ## Installation
 
-Compiler plugins are published for an exact Scala compiler version. This project currently supports Scala `3.9.0` and `3.10.0`:
+Compiler plugins are published for an exact Scala compiler version. This project currently supports Scala `3.9.0`, `3.10.0`, and `3.10.1`:
 
 ```text
 com.yoohaemin:explicitly-inferred_3.9.0:<plugin-version>
 com.yoohaemin:explicitly-inferred_3.10.0:<plugin-version>
+com.yoohaemin:explicitly-inferred_3.10.1:<plugin-version>
 ```
 
 Use full-version cross publishing when adding the plugin to a build.
@@ -152,10 +153,10 @@ If no documentation is written, verify that `-rewrite` is enabled, every `typePa
 
 ## Development
 
-Run the test suite for one Scala version (`plugin.test` without a version selects `3.10.0`):
+Run the test suite for one Scala version (`plugin.test` without a version selects `3.10.1`):
 
 ```bash
-./mill 'plugin[3.10.0].test.testCached'
+./mill 'plugin[3.10.1].test.testCached'
 ```
 
 Run it for every supported Scala version:
@@ -197,7 +198,7 @@ Compare `overhead_ms` (`plugin_ms - baseline_ms`) between revisions on the same 
 
 ## Release
 
-Pushing a `vX.Y.Z` tag publishes the Scala `3.9.0` and `3.10.0` artifacts to Maven Central as one bundle:
+Pushing a `vX.Y.Z` tag publishes the Scala `3.9.0`, `3.10.0`, and `3.10.1` artifacts to Maven Central as one bundle:
 
 ```bash
 git tag v0.1.0
